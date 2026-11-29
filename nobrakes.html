@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr NoBrakes | Dr. Brian Lally, MD</title>
+<meta name="description" content="Dr NoBrakes: laughter is the best therapy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitebar"><div class="wrap">
+ <a class="brand" href="index.html">Dr. Brian Lally, MD</a>
+ <nav class="menu" aria-label="Site"><a href="index.html">Home</a><a href="patients.html">For patients</a><a href="physicians.html">For physicians</a><a href="videos.html">Videos</a><a href="nobrakes.html" aria-current=page>Dr NoBrakes</a></nav>
+</div></header>
+<main>
+<section class="band hero"><div class="wrap" style="grid-template-columns:1fr">
+ <div>
+  <h1>Laughter is the best therapy</h1>
+  <p>Meet Dr NoBrakes, my alter ego. Cancer care is serious business, but a good laugh helps patients, families and our team get through the day.</p>
+  <p>Expect lighthearted comedy, skits with my clinic staff and a daily dad joke.</p>
+  <div class="btns"><a class="btn coral" href="https://www.instagram.com/drnobrakes/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://www.tiktok.com/@dr..no.brakes" target="_blank" rel="noopener">TikTok</a></div>
+ </div>
+</div></section>
+<section class="band"><div class="wrap two">
+ <div class="card"><h3>Today's dad joke</h3><p id="joke" style="font-size:20px;color:var(--ink)"></p><button id="next" type="button" style="font:inherit;font-weight:700;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sky);color:var(--ink);padding:8px 16px;margin-top:12px;cursor:pointer">Another one</button></div>
+ <div><h2>Why humor?</h2><p>Laughter won't replace treatment, but it can ease stress, build trust and remind everyone that there's a person behind every diagnosis. If a joke makes one patient smile on a hard day, it's worth it.</p></div>
+</div></section>
+</main>
+<script>
+{
+const J=["Why did the radiation oncologist bring a ladder to work? To reach the higher doses.","I told my patient the X-ray would be quick. He saw right through me.","Why don't skeletons fight each other? They don't have the guts.","I'm reading a book about anti-gravity. It's impossible to put down.","What do you call a fake noodle? An impasta.","Why did the scarecrow win an award? He was outstanding in his field.","I used to hate facial hair, but then it grew on me."];
+const el=document.getElementById("joke");let i=new Date().getDate()%J.length;el.textContent=J[i];
+document.getElementById("next").addEventListener("click",()=>{i=(i+1)%J.length;el.textContent=J[i]});
+}
+</script>
+<footer class="band"><div class="wrap">
+ <p><b>Dr. Brian Lally, MD</b> · Department of Radiation Medicine and Hollings Cancer Center, Medical University of South Carolina, Charleston, SC</p>
+ <div class="socials"><a href="https://www.youtube.com/channel/UCPvln_rw2716mi4Rn1qgqXQ" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/b.lally" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@brianlallymd" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/blally_md" target="_blank" rel="noopener">X</a><a href="https://www.threads.net/@b.lally" target="_blank" rel="noopener">Threads</a><a href="https://www.facebook.com/brian.lally.58" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/lallybrian" target="_blank" rel="noopener">LinkedIn</a></div>
+ <p class="fine">This website is for general information and doesn't replace medical advice from your own care team. Please don't send personal medical information through social media; patients can reach their care team through <a href="https://muschealth.org/get-care-now/mychart" target="_blank" rel="noopener">MUSC Health MyChart</a>.</p>
+</div></footer>
+</body>
+</html>

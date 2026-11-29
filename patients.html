@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Guide | Dr. Brian Lally, MD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm, plain-spoken; a doctor sitting down with you after a hard day.
+   IDEA: a trail map: the radiation journey as a path with marked stops.
+   PICTURE: an illustrated path winding through six stops, consult to follow-up.
+   COLOUR and TYPE: MUSC Health blue fields, sky support, MUSC gold accent; Outfit titles, Source Sans 3 body.
+   LAYOUT: blue hero with the map, section links, then one calm column of sections. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#152435,#e8eef5);--soft:light-dark(#4a5b6e,#a9b8c8);
+--blue:#123f6e;--sky:light-dark(#e3eff9,#16283c);--line:light-dark(#d5e1ec,#26394f);
+--coral:light-dark(#1d5fa3,#8fc1f0);--gold:#F2B31B;--card:light-dark(#f6f9fc,#122032)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:4px}
+a{color:var(--coral);font-weight:600}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+.lead{color:var(--soft);font-size:18px;max-width:62ch;margin:0 0 18px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding-bottom:20px}
+.hero .wrap{max-width:1100px}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}
+.hero p{color:#cfe1f3;font-size:18px;max-width:56ch;margin:12px 0 0}
+.by{font-weight:600;color:#fff;margin-top:14px!important}
+.map{display:block;width:100%;height:auto;margin-top:18px}
+.map text{font:600 15px Outfit,sans-serif;fill:#fff}
+.map .sub{font:400 12.5px "Source Sans 3",sans-serif;fill:#b9d2ea}
+.path{stroke-dasharray:6 10;animation:walk 30s linear infinite}
+@keyframes walk{to{stroke-dashoffset:-320}}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--sky);border-radius:99px;padding:10px 16px;font-size:15px;min-height:44px;display:flex;align-items:center}
+.scroll a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+section:nth-of-type(even){background:var(--card)}
+/* start here */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.steps svg{width:44px;height:44px}
+.steps p{margin:2px 0 0;color:var(--soft)}
+/* questions */
+.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 16px}
+button{font:inherit;font-weight:600;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;cursor:pointer}
+button.main{background:var(--gold);color:#111;border-color:var(--gold)}
+.count{color:var(--soft);font-size:15px}
+details.qgroup{border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:10px}
+details.qgroup summary{cursor:pointer;padding:14px 16px;font:700 18px Outfit,sans-serif;min-height:44px;list-style-position:inside}
+.q{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer}
+.q input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--coral)}
+#mylist{white-space:pre-wrap;background:var(--sky);border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:16px}
+/* journey */
+.stops{list-style:none;padding:0;margin:0;position:relative}
+.stops:before{content:"";position:absolute;left:21px;top:8px;bottom:8px;border-left:3px dotted var(--line)}
+.stops li{position:relative;padding:0 0 22px 60px}
+.stops b.n{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font:700 18px Outfit,sans-serif}
+.stops .when{color:var(--coral);font-weight:700;font-size:15px}
+.stops p{margin:4px 0 0;max-width:64ch}
+/* team, myths, resources */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+section:nth-of-type(odd) .card{background:var(--card)}
+.card p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.myth button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px}
+.myth .ans{display:none;margin-top:10px;color:var(--ink)}
+.myth.open .ans{display:block}
+.tag{font-weight:700;color:var(--coral)}
+.res a{display:block;font-size:18px}
+.res .meta{font-size:14px;color:var(--soft)}
+.urgent{border-left:6px solid var(--coral);background:var(--bg);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.urgent ul{margin:8px 0 0;padding-left:20px}
+.phone{font-weight:700;white-space:nowrap}
+footer{background:var(--blue);color:#cfe1f3;font-size:14px}
+footer a{color:#fff}
+@media(max-width:600px){.map .sub{display:none}}
+.sitebar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.sitebar .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none;flex-wrap:wrap}
+.brand{font:700 20px Outfit,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.brand span{color:var(--coral)}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.menu a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 12px;border-radius:99px;min-height:44px;display:flex;align-items:center}
+.menu a[aria-current=page]{background:var(--sky);color:var(--blue)}
+:root[data-theme=dark] .menu a[aria-current=page]{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .menu a[aria-current=page]{color:var(--ink)}}
+@media(max-width:600px){.sitebar .wrap{gap:0}.menu{width:100%}}
+</style>
+</head>
+<body>
+<header class="sitebar" style="position:static"><div class="wrap"><a class="brand" href="index.html">Dr. Brian Lally, MD</a><nav class="menu" aria-label="Site"><a href="index.html">Home</a><a href="patients.html" aria-current=page>For patients</a><a href="physicians.html">For physicians</a><a href="videos.html">Videos</a><a href="nobrakes.html">Dr NoBrakes</a></nav></div></header>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>You've just been diagnosed. Here's your map.</h1>
+  <p>A cancer diagnosis brings a flood of new words, appointments and decisions. This guide walks you through radiation treatment one step at a time: what to ask, what to expect, who's who, and where to find help.</p>
+  <p class="by">From Dr. Brian Lally, MD, Radiation Medicine, MUSC Hollings Cancer Center</p>
+  <svg class="map" viewBox="0 0 1000 230" role="img" aria-label="The radiation journey: consult, simulation, planning, treatment, finish, follow-up">
+   <defs>
+    <radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd56b"/><stop offset="1" stop-color="#F2B31B"/></radialGradient>
+    <g id="pin"><ellipse cx="0" cy="26" rx="18" ry="5" fill="#0a2a4b"/><circle r="22" fill="url(#g)"/><circle r="22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
+   </defs>
+   <path d="M30 150 C 130 60, 200 60, 250 120 S 380 190, 430 120 S 560 40, 620 110 S 760 190, 820 110 S 930 60, 970 90" fill="none" stroke="#2c6aa6" stroke-width="16" stroke-linecap="round"/>
+   <path class="path" d="M30 150 C 130 60, 200 60, 250 120 S 380 190, 430 120 S 560 40, 620 110 S 760 190, 820 110 S 930 60, 970 90" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+   <g id="stops"></g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#start">Start here</a><a href="#questions">Questions to ask</a><a href="#trials">Clinical trials</a><a href="#journey">What to expect</a><a href="#team">Your team</a><a href="#myths">Fact or myth?</a><a href="#videos">Watch</a><a href="#support">Support</a><a href="#call">When to call</a>
+</div></nav>
+
+<section id="start" class="band"><div class="wrap">
+ <h2>Your first week: start here</h2>
+ <p class="lead">You don't have to figure everything out today. These seven steps set you up well.</p>
+ <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section id="questions" class="band"><div class="wrap">
+ <h2>Questions to ask your care team</h2>
+ <p class="lead">Check the ones that matter to you. Your list stays on this phone, so you can bring it to your next visit or copy it into MyChart.</p>
+ <div class="qtools">
+  <button class="main" id="copy" type="button">Copy my list</button>
+  <button id="show" type="button">Show my list</button>
+  <button id="clear" type="button">Clear</button>
+  <span class="count" id="count" aria-live="polite"></span>
+ </div>
+ <p id="mylist" hidden></p>
+ <div id="qs"></div>
+</div></section>
+
+<section id="trials" class="band"><div class="wrap">
+ <h2>Always ask about clinical trials</h2>
+ <p class="lead">Clinical trials are how cancer care gets better, and they can give you access to new treatments that aren't available anywhere else. Every patient deserves to hear about them, so please ask.</p>
+ <div class="urgent" style="border-left-color:var(--gold,#F2B31B)">
+  <h3>Ask early, and ask again</h3>
+  <p style="margin:6px 0 0">Some trials have to start <b>before</b> any treatment begins, so ask at your very first visit: <b>"Is there a clinical trial that might be right for me?"</b> Ask again whenever your treatment plan changes or if the cancer comes back.</p>
+ </div>
+ <div class="grid" id="trialfacts"></div>
+ <h3 style="margin-top:22px">Where to find trials</h3>
+ <div class="grid res" id="trialres" style="margin-top:8px"></div>
+ <p class="lead" style="margin-top:16px">Questions to ask about a specific trial are in the checklist above, under <b>About clinical trials</b>.</p>
+</div></section>
+
+<section id="journey" class="band"><div class="wrap">
+ <h2>What to expect with radiation</h2>
+ <p class="lead">Every plan is different, but most people follow this path. Your team will tell you your exact schedule.</p>
+ <ol class="stops" id="stopslist"></ol>
+</div></section>
+
+<section id="team" class="band"><div class="wrap">
+ <h2>Who's who on your team</h2>
+ <p class="lead">You'll meet a lot of people. Each has a specific job, and all of them are there to help you.</p>
+ <div class="grid" id="teamgrid"></div>
+</div></section>
+
+<section id="myths" class="band"><div class="wrap">
+ <h2>Fact or myth?</h2>
+ <p class="lead">Tap each one to see the answer. These are the questions patients ask me most.</p>
+ <div class="grid" id="mythgrid"></div>
+</div></section>
+
+<section id="videos" class="band"><div class="wrap">
+ <h2>Watch and learn</h2>
+ <p class="lead">Short videos that show what treatment actually looks like. Many are available in Spanish too.</p>
+ <div class="grid res" id="vidgrid"></div>
+</div></section>
+
+<section id="support" class="band"><div class="wrap">
+ <h2>Support for you and your family</h2>
+ <p class="lead">Cancer affects your whole life, not just your body. Help is available for money worries, rides, stress and more.</p>
+ <div class="grid res" id="supgrid"></div>
+</div></section>
+
+<section id="call" class="band"><div class="wrap">
+ <h2>When to call us</h2>
+ <div class="urgent">
+  <h3>Call 911 or go to the nearest emergency room for:</h3>
+  <ul><li>Trouble breathing or chest pain</li><li>New weakness, numbness, confusion or trouble speaking</li><li>Heavy bleeding</li></ul>
+ </div>
+ <div class="urgent">
+  <h3>Call the clinic the same day for:</h3>
+  <ul><li>Fever of 100.4°F (38°C) or higher, especially if you are also getting chemotherapy</li><li>Unable to eat or keep fluids down for a day</li><li>Pain that your medicines don't control</li><li>Skin that is open, weeping or bleeding</li><li>Any symptom that is new, worse, or worrying you</li></ul>
+ </div>
+ <p><b>MUSC Health Radiation Medicine (Charleston):</b> <span class="phone">843-792-9300</span>. If you're treated at one of our regional centers, use the number your team gave you.<br>
+ <b>Non-urgent questions, refills and test results:</b> send a message in <a target="_blank" rel="noopener" href="https://muschealth.org/get-care-now/mychart">MUSC Health MyChart</a>.<br>
+ <b>MyChart help:</b> <span class="phone">843-792-3111</span></p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>This guide is general information to help you prepare. It doesn't replace advice from your own care team, who know your situation. Links go to outside websites.</p>
+ <p>Dr. Brian Lally, MD · <a target="_blank" rel="noopener" href="https://www.drbrianlally.org">drbrianlally.org</a> · <a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCPvln_rw2716mi4Rn1qgqXQ">YouTube</a></p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Map stops
+const stops=[["Consult","meet your doctor",30,150],["Simulation","planning scan",250,120],["Planning","1–2 weeks",430,120],["Treatment","weekdays",620,110],["Finish","last day",820,110],["Follow-up","checkups",970,90]];
+document.getElementById("stops").innerHTML=stops.map(([t,s,x,y],i)=>{
+ const up=i%2===0, ty=up?y-40:y+52;
+ const anchor=i===0?"start":i===stops.length-1?"end":"middle";
+ const tx=i===0?x-14:i===stops.length-1?x+14:x;
+ return `<g transform="translate(${x},${y})"><use href="#pin"/><text x="0" y="6" text-anchor="middle" style="font-size:16px;fill:#111">${i+1}</text></g>
+ <text x="${tx}" y="${ty}" text-anchor="${anchor}">${t}</text><text class="sub" x="${tx}" y="${ty+17}" text-anchor="${anchor}">${s}</text>`}).join("");
+
+// Start here
+const icon=d=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--sky)"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const steps=[
+ ["M14 13h16v20H14zM18 19h8M18 24h8M18 29h5","Write down your diagnosis","Ask for the exact name, stage and location of your cancer, and keep it in one notebook or phone note."],
+ ["M16 18a4 4 0 1 0 0-.1M28 18a4 4 0 1 0 0-.1M10 32c1-5 11-5 12 0M22 32c1-5 11-5 12 0","Bring someone with you","A second set of ears helps. They can take notes while you listen. Ask if you can record the visit."],
+ ["M13 15h18v14H22l-5 4v-4h-4z","Sign up for MyChart","It's the fastest way to message your team, see results and check appointments."],
+ ["M22 12v20M12 22h20","Ask for a nurse navigator","Navigators help you schedule, coordinate and find resources. You don't have to keep track of it all alone."],
+ ["M14 30l6-6 4 4 8-10","Ask about clinical trials","Trials can offer new options. It's always fair to ask whether one fits you."],
+ ["M22 11v22M27 15h-7a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7h-8","Meet a financial counselor early","Before treatment starts, ask to talk with a financial counselor about costs, insurance and help paying for care. It's much easier to plan ahead."],
+ ["M22 13a9 9 0 1 0 0 18a9 9 0 1 0 0-18M22 18v5l3 3","Take a breath","Feeling scared or overwhelmed is normal. Social workers and counselors are part of your team, too."]];
+document.getElementById("steps").innerHTML=steps.map(([d,t,p])=>`<li>${icon(d)}<div><h3>${t}</h3><p>${p}</p></div></li>`).join("");
+
+// Questions
+const Q={
+ "About my diagnosis":["What type of cancer do I have, and where is it?","What stage is it, and what does that mean for me?","Has it spread anywhere else?","Do I need more tests before we decide on treatment?","Should my tumor be tested for genetic or molecular markers?"],
+ "About my treatment":["What treatment do you recommend, and why?","Is the goal to cure the cancer, control it, or relieve symptoms?","What are my other options, including not treating?","Will I need surgery or chemotherapy too, and in what order?","Is there a clinical trial that fits me?","Is it okay to get a second opinion?"],
+ "About radiation":["What type of radiation will I get?","How many treatments, and how long does each visit take?","What happens at the simulation (planning) appointment?","Will I need a mask, mold, or skin marks?","Can I drive myself to treatment?","Can I keep working during treatment?"],
+ "About side effects":["What side effects are most likely for me, and when do they start?","Which side effects should I call you about right away?","How can I care for my skin during treatment?","What should I eat and drink during treatment?","Are there long-term effects I should know about?","Will treatment affect my fertility or sex life?"],
+ "About clinical trials":["Is there a clinical trial that might be right for me?","What is the trial testing, and what phase is it?","How does it compare with the standard treatment you'd otherwise recommend?","What extra visits, tests or side effects might be involved?","Will my insurance cover it, and are there any costs to me?","Can I take part closer to home?","How long do I have to decide, and can I leave the trial later?"],
+ "Practical questions":["Who do I call with questions, day and night?","How much will treatment cost, and who can help with insurance?","Is there help with parking, rides or a place to stay?","How will we know if the treatment worked?","What follow-up visits and scans will I need?"],
+ "Support":["Is there a social worker or counselor I can talk to?","Are there support groups for my type of cancer?","Is there a dietitian I can see?","What resources are there for my family or caregiver?"]};
+let saved={};try{saved=JSON.parse(localStorage.getItem("rtq")||"{}")}catch(e){}
+const qs=document.getElementById("qs");
+qs.innerHTML=Object.entries(Q).map(([g,list],gi)=>`<details class="qgroup"${gi===0?" open":""}><summary>${g}</summary>${list.map((q,i)=>{const id=`q${gi}_${i}`;return `<label class="q" for="${id}"><input type="checkbox" id="${id}" data-q="${esc(q)}"${saved[id]?" checked":""}><span>${q}</span></label>`}).join("")}</details>`).join("");
+const boxes=()=>[...qs.querySelectorAll("input")];
+const chosen=()=>boxes().filter(b=>b.checked).map(b=>b.dataset.q);
+const listEl=document.getElementById("mylist"),count=document.getElementById("count");
+const update=()=>{const c=chosen();count.textContent=c.length?`${c.length} question${c.length>1?"s":""} on your list`:"No questions checked yet";
+ if(!listEl.hidden)listEl.textContent=c.length?c.map((q,i)=>`${i+1}. ${q}`).join("\n"):"Check a few questions above to build your list.";
+ const s={};boxes().forEach(b=>{if(b.checked)s[b.id]=1});try{localStorage.setItem("rtq",JSON.stringify(s))}catch(e){}};
+qs.addEventListener("change",update);
+document.getElementById("show").addEventListener("click",e=>{listEl.hidden=!listEl.hidden;e.target.textContent=listEl.hidden?"Show my list":"Hide my list";update()});
+document.getElementById("clear").addEventListener("click",()=>{boxes().forEach(b=>b.checked=false);update()});
+document.getElementById("copy").addEventListener("click",async e=>{const c=chosen();const b=e.target;
+ const text="My questions for my care team:\n"+c.map((q,i)=>`${i+1}. ${q}`).join("\n");
+ if(!c.length){b.textContent="Check some questions first";setTimeout(()=>b.textContent="Copy my list",1800);return}
+ try{await navigator.clipboard.writeText(text);b.textContent="Copied!"}catch(err){listEl.hidden=false;update();b.textContent="Select the list below to copy"}
+ setTimeout(()=>b.textContent="Copy my list",2200)});
+update();
+
+// Journey
+const J=[
+ ["Consultation","Day 1, about 1–2 hours","You meet your radiation oncologist, review your scans and history, and talk through whether radiation is right for you. Bring your medication list and your questions."],
+ ["Simulation","Usually within 1–2 weeks","A planning CT scan in the exact position you'll be treated in. We may make a mask or body mold to help you hold still, and place a few tiny skin marks. It doesn't hurt."],
+ ["Treatment planning","About 1–2 weeks, behind the scenes","Your doctor, physicists and dosimetrists design a plan that aims radiation at the cancer while protecting healthy tissue. You don't need to come in."],
+ ["Daily treatment","Weekdays, a few days to several weeks","Each visit takes about 15–30 minutes, though the radiation itself lasts only a few minutes. You won't feel it. Most people drive themselves and keep up many normal activities."],
+ ["Weekly check-ins","Once a week during treatment","You'll see your doctor or nurse to check how you're doing and manage side effects. Bring up anything that's bothering you, even small things."],
+ ["Last day and recovery","Side effects often peak 1–2 weeks after","Side effects usually ease over a few weeks after treatment ends. Keep up your skin care, fluids and rest."],
+ ["Follow-up","Starting a few weeks to months later","Regular checkups and scans to see how the treatment worked and watch your recovery. Your team will tell you your schedule."]];
+document.getElementById("stopslist").innerHTML=J.map(([t,w,p],i)=>`<li><b class="n">${i+1}</b><h3>${t}</h3><div class="when">${w}</div><p>${p}</p></li>`).join("");
+
+// Team
+const T=[["Radiation oncologist","The doctor who decides whether radiation fits you, designs your treatment and oversees your care."],["Nurse","Checks on you during treatment, teaches you about side effects and answers questions between visits."],["Nurse navigator","Helps coordinate appointments across your doctors and connects you with resources."],["Radiation therapist","Positions you and runs the treatment machine every day. You'll see them most often."],["Dosimetrist","Calculates the radiation dose and helps design your treatment plan."],["Medical physicist","Checks that the machine and your plan are precise and safe."],["Social worker","Helps with stress, insurance, transportation, lodging and family concerns."],["Dietitian","Helps you eat well and keep your weight up during treatment."],["Financial counselor","Explains costs and insurance and looks for financial help. Ask to meet one before treatment starts."]];
+document.getElementById("teamgrid").innerHTML=T.map(([t,p])=>`<div class="card"><h3>${t}</h3><p>${p}</p></div>`).join("");
+
+// Myths
+const M=[["“I'll be radioactive and can't hug my family.”","Myth.","With standard external beam radiation, you are not radioactive. Hug away. A few treatments, like some implants or radioactive pills, need short precautions, and your team will tell you if that applies."],
+ ["“Radiation treatment hurts.”","Myth.","You won't feel the radiation itself. It's like getting an X-ray. Side effects can build up over time, and we have ways to manage them."],
+ ["“I'll lose the hair on my head.”","Usually a myth.","Radiation only affects hair in the area being treated. You'd lose head hair only if your head is being treated."],
+ ["“Tiredness during treatment is normal.”","Fact.","Fatigue is common and often builds over the weeks. Light activity, like a daily walk, actually helps. Tell us if it's getting in the way."],
+ ["“I should stop all my vitamins and supplements.”","Ask first.","Some supplements, like high-dose antioxidants, may interfere with treatment. Bring a list of everything you take so we can review it."],
+ ["“I can keep working.”","Often a fact.","Many people keep working, sometimes with a lighter schedule. It depends on your treatment and how you feel."]];
+document.getElementById("mythgrid").innerHTML=M.map(([q,t,a],i)=>`<div class="card myth"><button type="button" aria-expanded="false" aria-controls="m${i}"><span>${q}</span><span aria-hidden="true">+</span></button><p class="ans" id="m${i}"><span class="tag">${t}</span> ${a}</p></div>`).join("");
+document.getElementById("mythgrid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.parentElement;const o=c.classList.toggle("open");b.setAttribute("aria-expanded",o);b.lastElementChild.textContent=o?"−":"+"});
+
+// Videos and resources
+const card=([t,u,m])=>`<div class="card"><a target="_blank" rel="noopener" href="${u}">${t}</a><p class="meta">${m}</p></div>`;
+const V=[["Dr. Lally's YouTube channel","https://www.youtube.com/channel/UCPvln_rw2716mi4Rn1qgqXQ","Short, plain-language videos from your radiation oncologist."],
+ ["Radiation therapy videos from MUSC Hollings","https://hollingscancercenter.musc.edu/patient-care/cancer-treatment/radiation-oncology/patient-guide","Videos by cancer type, including brain and breast, from our own team."],
+ ["RTAnswers video library (ASTRO)","https://www.rtanswers.org/Videos","An introduction to radiation therapy plus videos for specific cancers, in English and Spanish."],
+ ["Radiation Therapy in Focus (ASTRO)","https://www.rtanswers.org/RTinFocus","Radiation oncologists and patients talk about what treatment is really like."]];
+document.getElementById("vidgrid").innerHTML=V.map(card).join("");
+const S=[["Hollings financial counseling","https://hollingscancercenter.musc.edu/patient-care/patient-services/financial-counseling","Counselors who specialize in cancer care can explain costs and insurance and look for financial help. Call 843-792-9876 or 843-876-0920. Billing and financial assistance: 843-792-2311."],
+ ["Hollings patient and family resources","https://hollingscancercenter.musc.edu/patient-care/patient-resources","Social work, counseling, art therapy, pharmacy and the Patient Resource Guide."],
+ ["Hollings support groups","https://hollingscancercenter.musc.edu/patient-care/patient-services/support-groups","Groups for several cancer types, plus help finding local groups."],
+ ["Hollings social work","https://hollingscancercenter.musc.edu/patient-care/patient-resources/social-work","Help with insurance, rides, lodging, money worries and coping."],
+ ["Radiation Therapy and You (NCI)","https://www.cancer.gov/rt-and-you","A free booklet on side effects and how to manage them. NCI: 1-800-422-6237."],
+ ["Questions to ask after a diagnosis (American Cancer Society)","https://www.cancer.org/cancer/managing-cancer/making-treatment-decisions/questions-to-ask-your-doctor","A printable list. ACS helpline, 24/7: 1-800-227-2345."],
+ ["RTAnswers (ASTRO)","https://www.rtanswers.org","Trusted answers about radiation, plus a dictionary of common terms."],
+ ["CancerCare","https://www.cancercare.org","Free counseling, support groups and financial help resources."]];
+document.getElementById("supgrid").innerHTML=S.map(card).join("");
+// Trials
+const TF=[["Trials aren't a last resort.","Many trials are for people who are just starting treatment, not only for those who have run out of options."],
+ ["You won't be left untreated.","In cancer treatment trials, you'll typically get at least the standard treatment. Placebos are rarely used alone when an effective treatment exists."],
+ ["You're watched closely.","Trial patients are often followed very carefully by the research team, in addition to your regular care team."],
+ ["It's always your choice.","You can say no, and you can leave a trial at any time without losing your regular care."]];
+document.getElementById("trialfacts").innerHTML=TF.map(([t,p])=>`<div class="card"><h3>${t}</h3><p>${p}</p></div>`).join("");
+const TR=[["Find a clinical trial at MUSC Hollings","https://hollingscancercenter.musc.edu/research/clinical-trials/find-clinical-trial","Search open trials by cancer type. Hollings also offers trials at community sites across South Carolina."],
+ ["Questions to ask about clinical trials (NCI)","https://www.cancer.gov/about-cancer/treatment/clinical-trials/questions","A full list of questions from the National Cancer Institute."],
+ ["NCI Cancer Information Service","https://www.cancer.gov/about-cancer/treatment/clinical-trials/search","Search trials nationwide, or call 1-800-422-6237 for help finding one."]];
+document.getElementById("trialres").innerHTML=TR.map(card).join("");
+}
+</script>
+</body>
+</html>
